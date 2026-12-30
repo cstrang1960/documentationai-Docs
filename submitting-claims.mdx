@@ -1,118 +1,61 @@
 ---
-title: Submitting and Managing Claims
-description: Learn the step-by-step process for submitting claims through the online portal and tracking their status for timely resolution.
+title: How a Claim Moves
+description: The path from a school injury report to a parent section, a claim number, and provider payment status.
 ---
 
 ## Overview
 
-Pupil Benefits Plan provides a secure online claims portal for school districts to submit and manage student accident insurance claims efficiently. You handle everything from document upload to status tracking in one place. All claims receive prompt in-house review, ensuring quick resolutions focused on student welfare.
+A Pupil Benefits claim starts at the school. The district files the injury. Pupil Benefits Plan imports that report and issues an injury number. The parent completes the parent section. After that section is on the claim, bills can be processed.
 
 <Callout kind="info">
-Claims must be submitted within 30 days of the incident for eligibility. Gather all required documents before starting.
+  File an online injury when the student is reasonably expected to need medical or dental treatment. Submit each injury once.
 </Callout>
 
-## Accessing the Claims Portal
-
-Log in to the portal using your school district credentials.
+## End-to-end steps
 
 <Steps>
-  <Step title="Visit the Portal" icon="globe">
-    Navigate to `https://claims.pupilbenefits.com` in your web browser.
+  <Step title="District reports the injury" icon="school">
+    A registered district employee logs in at [injuryreporting.pupilbenefits.com](https://injuryreporting.pupilbenefits.com) and submits the injury form. Grade may be `PK`, `K`, or `1` through `12`.
   </Step>
-  <Step title="Enter Credentials" icon="user">
-    Use your district email and password. First-time users select "Register" to create an account with your school code.
+  <Step title="School prints the packet" icon="printer">
+    The portal produces the claim form, the parent section, and the parent information page. Spanish versions print when the parent language is Spanish. The school authority signs the claim form and gives the packet to the parent.
   </Step>
-  <Step title="Verify Identity" icon="shield">
-    Complete two-factor authentication via email or authenticator app if enabled.
+  <Step title="PBP imports the report" icon="download">
+    Claims staff, or the PBP Online Injury service, import the unaccepted report. PBP assigns an injury number such as `INJ-...` and emails the parent when a parent email was provided.
+  </Step>
+  <Step title="Parent completes the parent section" icon="users">
+    The parent opens [parentreporting.pupilbenefits.com](https://parentreporting.pupilbenefits.com), enters the injury number and student name, and submits insurance and payment instructions.
+  </Step>
+  <Step title="PBP opens the claim" icon="file-text">
+    Staff import the parent section and convert it onto the matching injury. When the parent section is complete, PBP can assign the claim number and send the parent the fully submitted notice, including the dental provider PDF.
+  </Step>
+  <Step title="Providers bill and check status" icon="activity">
+    Providers bill with the claim number. Offices with portal access can search that claim at [providerreporting.pupilbenefits.com](https://providerreporting.pupilbenefits.com) and view an EOB when one has been published.
   </Step>
 </Steps>
 
-## Preparing Claim Documents
+## What the parent still sends
 
-Organize documents to avoid delays. Scan items clearly at 300 DPI.
+The parent section asks for insurance details and payment direction. Itemized bills and, when the family has other insurance, the primary carrier explanation of benefits still go to Pupil Benefits Plan. Questions about benefits can go to 800.393.3301.
 
-| Document Type | Requirements | Notes |
-|---------------|--------------|-------|
-| Incident Report | Signed by school official | Include date, time, location |
-| Medical Records | Doctor's notes, bills | Redact sensitive info except claim-related |
-| Parent Consent Form | Signed by guardian | Required for minors |
-| Photos (if applicable) | Injury site, equipment | High resolution, timestamped |
+## Corrections
 
-<Callout kind="tip">
-Use PDF format for uploads. Maximum file size is `10MB` per document.
-</Callout>
+| Situation | What to do |
+|-----------|------------|
+| District entered the wrong injury details | Find the report on the injury dashboard and use **View/Edit**. Do not file a second report for the same student and injury date. |
+| Parent needs to change a submitted parent section | Call or email Pupil Benefits Plan. The parent form cannot be submitted a second time for the same injury number. |
+| Provider cannot find a claim | Confirm the claim number with the parent or the school, then search again or call the claims office. |
 
-## Submitting a Claim
+## Related pages
 
-Follow these steps once logged in.
-
-<Steps>
-  <Step title="Start New Claim" icon="plus">
-    Click "New Claim" and select the plan type (e.g., Athletic Coverage).
-  </Step>
-  <Step title="Enter Details" icon="edit">
-    Fill in student info, incident description, and witnesses.
-  </Step>
-  <Step title="Upload Documents" icon="upload">
-    Drag and drop files or browse. Preview before submitting.
-  </Step>
-  <Step title="Review and Submit" icon="check-circle">
-    Verify details, add notes, then submit. Receive confirmation email instantly.
-  </Step>
-</Steps>
-
-## Tracking Claim Status
-
-Monitor progress anytime from the dashboard.
-
-<Tabs>
-  <Tab title="Dashboard View" icon="layout">
-    View all claims with status badges: Pending, Under Review, Approved, Paid.
-  </Tab>
-  <Tab title="Detailed Status" icon="search">
-    Click any claim for timeline, reviewer notes, and required actions.
-  </Tab>
-  <Tab title="Notifications" icon="bell">
-    Enable email/SMS alerts for updates. Check history for past communications.
-  </Tab>
-</Tabs>
-
-## Common Claim Types
-
-Different incidents require specific documentation.
-
-<Tabs>
-  <Tab title="Athletic Injuries" icon="activity">
-    Common for sports events. Include coach report and equipment check form.
-
-    <Expandable title="Additional Requirements">
-      - Proof of medical clearance to return to play
-      - Witness statements from referees
-    </Expandable>
-  </Tab>
-  <Tab title="Classroom Accidents" icon="book-open">
-    Trips, falls during school hours. Attach teacher incident log.
-
-    <ParamField path="student_id" param-type="string" required="true">
-      Unique student identifier from your district system.
-    </ParamField>
-  </Tab>
-  <Tab title="Bus/Transport Claims" icon="bus">
-      Vehicle accidents en route. Police report mandatory if applicable.
-  </Tab>
-</Tabs>
-
-## Troubleshooting and Support
-
-<Columns cols={2}>
-  <Card title="Common Issues" icon="alert-triangle" href="#">
-    Forgot password? Use recovery link. Upload failed? Check file size.
+<Columns cols={3}>
+  <Card title="Injury Reporting" icon="school" href="/injury-reporting">
+    District login, form fields, and reprinting.
   </Card>
-  <Card title="Contact Us" icon="phone" href="https://pupilbenefits.com/contact" target="_blank">
-    Email `claims@pupilbenefits.com` or call 1-800-CLAIM-NY for assistance.
+  <Card title="Parent Reporting" icon="users" href="/parent-reporting">
+    Injury-number access and parent-section fields.
+  </Card>
+  <Card title="Provider Portal" icon="activity" href="/provider-portal">
+    Claim search, payment status, and EOBs.
   </Card>
 </Columns>
-
-<Callout kind="success">
-Claims typically process in `3-7 business days`. Track regularly for updates.
-</Callout>

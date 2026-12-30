@@ -1,87 +1,38 @@
 ---
 title: Changelog
-description: Track the latest updates and improvements to the Pupil Benefits Plan platform and documentation.
+description: Recent Pupil Benefits Plan system and documentation updates.
 ---
 
-## Recent Updates
+## Recent updates
 
-<Callout kind="info">
-Stay informed about platform enhancements, new claims processing features, and documentation improvements. Check this page regularly for the latest changes.
-</Callout>
+<Update label="2026-12-30" description="Documentation and repository alignment" tags={["documentation", "improvement"]}>
+## Documentation
 
-<Update label="2024-10-15" description="v2.1.0" tags={["feature", "improvement"]}>
-## New Features
+- Replaced the starter-kit pages with the live portals, claim flow, PBP desktop process, and repository map.
+- Documented the public site, injury reporting, parent reporting, provider portal, and claims-office contacts.
 
-- Enhanced claims portal with real-time status tracking for school administrators.
-- Added bulk upload for student enrollment data, supporting CSV and Excel formats.
+## Repositories
 
-## Improvements
-
-- Faster claims processing with automated eligibility checks for NY school districts.
-- Updated documentation with new guides for integrating with school management systems.
-
-## Bug Fixes
-
-- Resolved issues with multi-district claim submissions.
+- Company and personal PBP `main` both include the injury-service, PK grade, and parent dental PDF changes.
+- Company and personal injury reporting `main` both accept PK on the district form.
+- The company organization now has `Pupil-Benefits-Plan/ProviderPortal`, matching the personal provider portal.
 </Update>
 
-<Update label="2024-09-20" description="v2.0.0" tags={["feature", "breaking"]}>
-## New Features
+<Update label="2026-12-30" description="PBP desktop" tags={["feature", "bugfix"]}>
+## PBP
 
-- Introduced mobile-responsive dashboard for on-the-go access to accident reports.
-- API endpoints for programmatic claims submission (`/api/v2/claims`).
-
-## Breaking Changes
-
-- Updated authentication to require JWT tokens instead of API keys. Migrate using the new `{auth.example.com/token}` endpoint.
-
-## Documentation Updates
-
-- Comprehensive API reference added with `ParamField` examples for all endpoints.
+- Claim entry accepts `PK` as well as `K` and `1` through `12`.
+- The Online Injury service logs database and missing-configuration errors instead of stopping on desktop dialogs.
+- Parent fully-submitted emails require the dental provider PDF and can attach the plan certificate for the district coverage.
 </Update>
 
-<Update label="2024-08-10" description="v1.9.0" tags={["bugfix", "improvement"]}>
-## Improvements
+<Update label="2026-12-21" description="Injury reporting" tags={["feature"]}>
+## Injury reporting
 
-- Optimized search functionality in the school districts directory (now covering 340+ NY districts).
-- Better error handling in the online claims portal.
-
-## Bug Fixes
-
-- Fixed PDF generation for claim forms on certain browsers.
-- Corrected enrollment sync delays for high-volume districts.
+- The district injury form accepts `PK` for Pre-K, along with `K` and grades 1 through 12.
+- Parent reporting was left unchanged and still does not collect grade.
 </Update>
 
-## Upcoming Changes
+## How to stay current
 
-<Columns cols={3}>
-  <Card title="v2.2.0 Preview" icon="zap" href="#">
-    AI-powered claims triage and predictive analytics for accident trends.
-  </Card>
-  <Card title="Docs Refresh" icon="book-open" href="#">
-    Interactive tutorials and video guides for claims submission.
-  </Card>
-  <Card title="School Integrations" icon="settings" href="#">
-    New connectors for popular NY school admin software.
-  </Card>
-</Columns>
-
-## How to Stay Updated
-
-Follow these steps to ensure you never miss an update:
-
-<Steps>
-  <Step title="Subscribe to Notifications" icon="bell">
-    Enable email alerts in your account settings at `https://dashboard.pupilbenefits.com/notifications`.
-  </Step>
-  <Step title="Check Release Notes" icon="file-text">
-    Review detailed notes in the changelog and linked API docs.
-  </Step>
-  <Step title="Provide Feedback" icon="message-circle">
-    Submit suggestions via the feedback form at `https://pupilbenefits.com/feedback`.
-  </Step>
-</Steps>
-
-<Callout kind="tip">
-For custom integrations or enterprise features, contact support@pupilbenefits.com. Upcoming releases focus on deeper NY school district coverage and streamlined claims workflows.
-</Callout>
+Review this changelog after portal or PBP updates. For claim questions, call 800.393.3301 or email [info@pupilbenefits.com](mailto:info@pupilbenefits.com).

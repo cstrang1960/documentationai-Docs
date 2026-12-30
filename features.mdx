@@ -1,115 +1,46 @@
 ---
-title: Core Features and Use Cases
-description: Explore the main capabilities of the Pupil Benefits Plan, including coverage options and how it supports school districts in protecting students.
+title: Systems Overview
+description: The live Pupil Benefits Plan applications and the job each one performs.
 ---
 
 ## Overview
 
-Pupil Benefits Plan provides specialized student accident insurance tailored for New York school districts. You benefit from comprehensive coverage focused on protecting students during school activities and athletics. This guide covers core features, eligibility, use cases, and support options to help you understand how the plan safeguards your district.
+Pupil Benefits Plan uses one desktop claims system and three web portals. The public website describes coverage. The portals and PBP move a student injury from the school to payment.
 
 <Callout kind="info">
-Student protection is the sole focus, with over 90 years of experience serving New York public high schools.
+  There is no public REST API for creating claims. PBP imports portal records through internal sync endpoints used by the claims office.
 </Callout>
 
-## Key Features
+## Applications
 
-Discover the main capabilities through these highlighted features.
+| System | Address | Users | Purpose |
+|--------|---------|-------|---------|
+| Public website | [pupilbenefits.com](https://pupilbenefits.com) | Public | Coverage facts, district list, contact information |
+| Injury reporting | [injuryreporting.pupilbenefits.com](https://injuryreporting.pupilbenefits.com) | District staff and PBP admins | File and reprint school injury reports |
+| Parent reporting | [parentreporting.pupilbenefits.com](https://parentreporting.pupilbenefits.com) | Parents and guardians | Complete the parent section with an injury number |
+| Provider portal | [providerreporting.pupilbenefits.com](https://providerreporting.pupilbenefits.com) | Providers and PBP admins | Review claim, payment, and EOB status |
+| PBP desktop | `PBP.exe` on claims workstations | Pupil Benefits staff | Enrollment, adjudication, payments, correspondence, reports |
 
-<Columns cols={3}>
-  <Card title="Student Accident Coverage" icon="shield">
-    Covers injuries during school hours, transportation, and extracurriculars with flexible plan options.
-  </Card>
-  <Card title="Athletic Coverage" icon="award">
-    Specialized protection for sports events, practices, and competitions under NYSPHSAA guidelines.
-  </Card>
-  <Card title="In-House Claims Processing" icon="check-circle">
-    All claims handled internally via an online portal for quick resolution and personalized follow-up.
-  </Card>
-</Columns>
+## Coverage the company publishes
 
-## Coverage Options
+The public site states that plans cover school-sponsored activities, including sports, bus rides, gym, recess, after-school activities, and summer school. Published benefits include glasses, contacts, chiropractic care, physiotherapy, a 3-year benefit period, and accidental death and dismemberment. Exact plan terms come from the district's coverage documents.
 
-Select from tailored coverage types based on your district's needs. Use the tabs below to explore details.
+## What each portal collects
 
 <Tabs>
-  <Tab title="School Time Coverage" icon="school">
-    Protects students during regular school hours, recess, and bus transportation. Includes medical expenses up to policy limits for accidents.
-
-    <Expandable title="Deductible and Limits">
-      Standard deductible applies, with maximum benefits per incident. Contact your administrator for exact figures.
-    </Expandable>
+  <Tab title="Injury reporting" icon="school">
+    District, student, injury date, grade, activity, location, body part, parent contact, and parent language. After submit, the portal prints a medical, dental, or combination claim packet.
   </Tab>
-  <Tab title="Athletic Coverage" icon="sports">
-    Designed for high school athletics affiliated with NYSPHSAA. Covers on-site injuries, equipment-related accidents, and more.
-
-    Benefits include:
-    - Hospital stays
-    - Surgical procedures
-    - Physical therapy
+  <Tab title="Parent reporting" icon="users">
+    Injury number, student name, parent or guardian details, insurance, dental coverage, and whether benefits should be paid to the provider or the parent. The form does not collect grade.
   </Tab>
-  <Tab title="24-Hour Coverage" icon="clock">
-    Optional extended protection beyond school activities for comprehensive peace of mind.
+  <Tab title="Provider portal" icon="activity">
+    No new claim entry. Providers search existing service claims and open EOB PDFs for checks that have been published to the portal.
   </Tab>
 </Tabs>
 
-## Common Use Cases
+## Claims office work in PBP
 
-Pupil Benefits Plan supports various scenarios in school districts.
+Staff use PBP to maintain districts, students, vendors, and coverage; import online injury and parent reports; adjudicate claims; print checks and ACH EOBs; send correspondence; and run district and actuarial reports.
 
-| Use Case | Description | Example Activities |
-|----------|-------------|--------------------|
-| Athletic Injuries | Coverage for sports-related accidents during games and practices | Football games, track meets |
-| Playground Incidents | Protection during recess or physical education | Falls, collisions |
-| Bus Accidents | Included transportation coverage | Trips to/from school |
-| Extracurricular Events | Field trips and club activities | Science fairs, drama performances |
-
-## Submitting a Claim
-
-Follow these steps to submit claims efficiently through the online portal.
-
-<Steps>
-  <Step title="Gather Documentation" icon="file">
-    Collect accident details, medical reports, and parent/guardian information.
-  </Step>
-  <Step title="Access Portal" icon="login">
-    Log in to the claims portal at `https://claims.pupilbenefits.com`.
-  </Step>
-  <Step title="Fill Form" icon="edit">
-````html
-<form action="/submit-claim" method="POST">
-  <input type="text" name="student_name" placeholder="Student Name" required>
-  <input type="date" name="accident_date" required>
-  <textarea name="description">Describe the incident...</textarea>
-  <button type="submit">Submit Claim</button>
-</form>
-````
-  </Step>
-  <Step title="Track Progress" icon="eye">
-    Receive confirmation email and monitor status in your dashboard.
-  </Step>
-</Steps>
-
-## Member School Districts and Eligibility
-
-Eligibility requires membership in participating New York public high school districts, particularly those under NYSPHSAA. Over 340 districts are covered, including Webster, Poughkeepsie, and Greece Central Schools.
-
-<Callout kind="tip" title="Verify Eligibility">
-Check the full list at `/school-districts` or contact support to confirm your district's enrollment.
-</Callout>
-
-<ExpandableGroup>
-  <Expandable title="Example Covered Districts" default-open="true">
-    - Webster NY Schools
-    - Poughkeepsie NY School District
-    - Holland NY Central School District
-    - Carthage NY School District
-    - Greece NY Central Schools
-  </Expandable>
-  <Expandable title="Joining Process">
-    Administrators can enroll via the member portal. Setup takes minutes.
-  </Expandable>
-</ExpandableGroup>
-
-## Customer Service and Support
-
-Experience dedicated in-house support. Your claims team follows up promptly, ensuring student-centered service. For questions, use the contact form or call the support line listed in your policy documents.
+Online injury import can run from the **Online Injury Reports** screen or from the **PBP Online Injury** Windows service. Parent sections are imported from **Online Parent Reports**.

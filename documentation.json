@@ -3,13 +3,13 @@
   "colors": {
     "light": {
       "brand": "#408AEE",
-      "heading": "undefined",
-      "text": "undefined"
+      "heading": "#1B3A4B",
+      "text": "#243038"
     },
     "dark": {
       "brand": "#8AB6F1",
-      "heading": "undefined",
-      "text": "undefined"
+      "heading": "#F4F7FA",
+      "text": "#D7E0E8"
     }
   },
   "navigation": {
@@ -35,31 +35,57 @@
             ]
           },
           {
-            "group": "Core Features",
+            "group": "Claims Process",
             "icon": "layers",
             "pages": [
               {
-                "title": "Features",
-                "path": "features",
+                "title": "How a Claim Moves",
+                "path": "submitting-claims",
                 "icon": "file-text"
               },
               {
-                "title": "Submitting Claims",
-                "path": "submitting-claims",
+                "title": "Systems Overview",
+                "path": "features",
                 "icon": "file-text"
               }
             ]
-          }
-        ]
-      },
-      {
-        "tab": "API Reference",
-        "icon": "code",
-        "groups": [
+          },
           {
-            "group": "Endpoints",
-            "openapi": "api-reference/openapi.yaml",
-            "pages": []
+            "group": "Portals",
+            "icon": "globe",
+            "pages": [
+              {
+                "title": "Injury Reporting",
+                "path": "injury-reporting",
+                "icon": "school"
+              },
+              {
+                "title": "Parent Reporting",
+                "path": "parent-reporting",
+                "icon": "users"
+              },
+              {
+                "title": "Provider Portal",
+                "path": "provider-portal",
+                "icon": "activity"
+              }
+            ]
+          },
+          {
+            "group": "Claims Office",
+            "icon": "settings",
+            "pages": [
+              {
+                "title": "PBP Desktop",
+                "path": "pbp-desktop",
+                "icon": "monitor"
+              },
+              {
+                "title": "Source Repositories",
+                "path": "repositories",
+                "icon": "folder"
+              }
+            ]
           }
         ]
       },
@@ -78,7 +104,7 @@
             "expandable": false,
             "pages": [
               {
-                "title": "How to Check Benefits",
+                "title": "How Coverage and Claims Work",
                 "path": "help-center/faq/how-to-check-benefits"
               }
             ]
@@ -89,7 +115,7 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Cannot Access Account",
+                "title": "Cannot Access a Portal",
                 "path": "help-center/troubleshooting/cannot-access-account"
               }
             ]
@@ -100,7 +126,7 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Enroll in Benefits",
+                "title": "Register for Injury Reporting",
                 "path": "help-center/guides/enroll-in-benefits"
               }
             ]

@@ -1,0 +1,48 @@
+---
+title: PBP Desktop
+description: Claims staff use the PBP Windows application to import portal reports, adjudicate claims, and issue payments.
+---
+
+## Overview
+
+`PBP.exe` is the claims-office desktop application. It is a .NET Framework WinForms program that stores claims data in MySQL. Staff log in, then open screens from a permissioned navigation tree.
+
+Current application version on the main source line is 4.2.1.0. The solution targets .NET Framework 4.8 and DevExpress 26.1.
+
+## What staff do in PBP
+
+- Maintain districts, contacts, students, vendors, codes, and coverage
+- Enter and adjudicate injuries and claims, including UCR pricing
+- Import online injury reports and parent sections
+- Post payments, print checks, and print ACH EOBs
+- Send correspondence and run district, risk, and actuarial reports
+
+Main claims screens include Injury/Claims, Post Pending Payments, Correspondence, Print Checks, Print Check/ACH Copies, Online Injury Reports, and Online Parent Reports.
+
+## Online injury import
+
+**Online Injury Reports** downloads unaccepted district reports from the injury site configured in Setup. Staff can import and save manually, or start Autopilot, which repeats the cycle every 15 minutes until midnight.
+
+The **PBP Online Injury** Windows service runs the same cycle. A MySQL lock keeps the desktop Autopilot and the service from importing at the same time. After a report is saved, PBP assigns or reuses an injury number, copies the student and injury fields, including grade, and can email the parent the injury number and parent-portal link.
+
+Once a day, the service can also push district, coverage, student, and lookup-table updates to the injury site.
+
+## Online parent import
+
+**Online Parent Reports** downloads parent sections from [parentreporting.pupilbenefits.com](https://parentreporting.pupilbenefits.com). Staff convert a parent section onto the matching claim. If the record is still an injury number, conversion can assign the claim number, mark the parent section accepted, and send the parent the fully submitted email.
+
+That parent email requires the dental provider PDF. When the district coverage calls for it, the email can also attach the plan certificate.
+
+## Grade entry
+
+Claim entry accepts `PK`, `K`, or `1` through `12`. An invalid grade shows `PK (Pre K), K, or 1 thru 12.` Injury import stores the portal grade on the injury report and the claim.
+
+## Build notes
+
+Open `PBP.sln` in Visual Studio 2022 and build **x86**. `PBP.exe` must stay 32-bit because the shared UI library and scanner wrappers are 32-bit.
+
+`ScannerInterop.targets` copies `AxInterop.SCANNERLib.dll` and `Interop.SCANNERLib.dll` from `PBP-master/Service` into the debug output before references resolve. Keep those Service copies in the repository.
+
+Runtime needs `pbp.ini` beside the executable. `PBP.exe pbptest` can select the test database. The Online Injury service needs `pbp.ini` in its install folder and access to MySQL, the injury site, mail, and the scan folder.
+
+There is no in-repo CI pipeline. Builds and workstation copies are manual.
